@@ -27,15 +27,24 @@ public class Main {
             System.out.println("File not found");
         }
         afisare(judet);
+        try(PrintWriter pw=new PrintWriter("output.txt")){
+        for(Judet j:judet) {
+            pw.println(j.toString());
+            pw.println();
+        }
 
-        try(Scanner sc=new Scanner(new File("search.txt"));
-        PrintWriter pw=new PrintWriter("output.txt")){
+        }
+        catch(FileNotFoundException e){
+            System.out.println("File not found");
+        }
+        try(Scanner sc=new Scanner(new File("search.txt"))){
+        //PrintWriter pw=new PrintWriter("output.txt")){
             while(sc.hasNextLine()){
                 String sir=sc.nextLine();
                 for(Judet j:judet){
                     if(j.getCod().toLowerCase().contains(sir) || j.getNume().toLowerCase().contains(sir) || j.getRegiune().toLowerCase().contains(sir)){
-                        pw.println(j);
-                        pw.println();
+                      // pw.println(j);
+                     //  pw.println();
                     }
                 }
             }
