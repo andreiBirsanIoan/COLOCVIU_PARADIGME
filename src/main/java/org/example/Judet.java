@@ -36,12 +36,16 @@ public class Judet implements Comparable<Judet>{
         return nrLocuitori;
     }
     public void setNrLocuitori(int nrLocuitori) {
+        if(nrLocuitori<0){throw new IllegalArgumentException("Populatia trebuie sa fie un numar pozitiv");}
         this.nrLocuitori = nrLocuitori;
     }
     public int getSuprafata() {
         return Suprafata;
     }
     public void setSuprafata(int Suprafata) {
+        if(Suprafata<=0){
+            throw new IllegalArgumentException("Suprafata trebuie sa fie mai mare decat 0");
+        }
         this.Suprafata = Suprafata;
     }
     @Override
@@ -50,6 +54,9 @@ public class Judet implements Comparable<Judet>{
     }
     @Override
     public int compareTo(Judet o) {
+        if(this.getSuprafata()<=0){
+           throw new  IllegalArgumentException("Suprafata trebuie sa fie mai mare decat 0");
+        }
         return (this.getNrLocuitori()/this.getSuprafata())-(o.getNrLocuitori()/o.getSuprafata());
     }
 }
