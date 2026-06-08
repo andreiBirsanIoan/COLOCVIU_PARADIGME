@@ -26,15 +26,8 @@ public class Main {
         catch(FileNotFoundException e){
             System.out.println("File not found");
         }
-        try(PrintWriter pw=new PrintWriter("output.txt")){
-            for(Judet j:judet){
-                pw.println(j);
-                pw.println();
-            }
-        }
-        catch(FileNotFoundException e){
-            System.out.println("File not found");
-        }
+        afisare(judet);
+
         try(Scanner sc=new Scanner(new File("search.txt"));
         PrintWriter pw=new PrintWriter("output.txt")){
             while(sc.hasNextLine()){
@@ -49,6 +42,22 @@ public class Main {
         }
         catch (FileNotFoundException e){
             System.out.println("File not found");
+        }
+    }
+    static void ScrieFisier(Judet j){
+        try(PrintWriter pw=new PrintWriter("output.txt")){
+
+                pw.println(j);
+                pw.println();
+
+        }
+        catch(FileNotFoundException e){
+            System.out.println("File not found");
+        }
+    }
+    static void afisare(TreeSet<Judet> treeSet){
+        for(Judet j:treeSet){
+            System.out.println(j);
         }
     }
 }
